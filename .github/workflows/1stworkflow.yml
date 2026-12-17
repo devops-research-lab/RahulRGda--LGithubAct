@@ -1,27 +1,29 @@
-name:  1st_Workflow
-on: [push]
+name: 1st_Workflow
+jobs:
+  run-shell-command:
+    runs-on: ubuntu-latest
+    steps:
+    - name: echo a string"
+      run: echo "Executing run-shell-command"
+    - name: Multiline Command
+      run: 'node -v
 
-jobs: 
-    run-shell-command:
-        runs-on: ubuntu-latest
-        steps: 
-            - name: echo a string"
-              run: echo "Executing run-shell-command"
-            - name: Multiline Command
-              run: |
-                  node -v
-                  npm -v
-    parellel-job-macos:
-        runs-on: macos-latest
-        steps:
-            - name : View SW Version
-              run: sw_vers
+        npm -v
 
-    dependent-job:
-        needs: run-shell-command
-        runs-on: windows-latest
-        steps:
-            - name: echo a string"
-              run: Write-Output "Executing Dependent Job"
-            - name: Error Step
-              run:  doesnotexists
+        '
+  parellel-job-macos:
+    runs-on: macos-latest
+    steps:
+    - name: View SW Version
+      run: sw_vers
+  dependent-job:
+    needs: run-shell-command
+    runs-on: windows-latest
+    steps:
+    - name: echo a string"
+      run: Write-Output "Executing Dependent Job"
+    - name: Error Step
+      run: doesnotexists
+'on':
+  push: null
+  workflow_dispatch: null
