@@ -23,7 +23,7 @@ jobs:
     - name: echo a string"
       run: Write-Output "Executing Dependent Job"
     - name: Error Step
-      run: doesnotexists
+      run: ls
 'on':
   push: null
   workflow_dispatch: null
